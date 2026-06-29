@@ -221,6 +221,8 @@ async function advance() {
     case 8: await phase8(); break;
     case 9: await phase9(); break;
     case 10: await phase10(); break;
+    case 11: await phase11(); break;
+    case 12: await phase12(); break;
   }
 }
 
@@ -721,6 +723,244 @@ async function phase9() {
 
   showPrompt();
   phase = 10;
+}
+
+// PHASE 7: Delete branch — the site fights back harder
+async function phase7() {
+  vhsGlitch(400);
+  await wait(300);
+  clearOutput();
+  header.textContent = 'site_юля/удаление';
+  header.style.color = 'rgba(139,0,0,0.3)';
+
+  await addLine('system: повторная попытка удаления...', 'sys', 0);
+  await wait(400);
+  await addLine('system:进度 20%...', 'sys', 0);
+  await wait(300);
+  vhsGlitch(300);
+  await addLine('system:进度 40%...', 'sys', 0);
+  await wait(300);
+  playHeartbeat();
+
+  vhsGlitch(600);
+  playNoise(2, 0.1);
+  clearOutput();
+
+  await typeLine('ЗАЧЕМ?!', 'err', 100);
+  await wait(500);
+  await addLine('', '', 0);
+  await typeLine('зачем ты делаешь это?', '', 60);
+  await wait(300);
+  await addLine('', '', 0);
+  await addLine('system:进度 60%...', 'sys', 0);
+  await wait(300);
+  vhsTrackGlitch();
+
+  screen.style.filter = 'invert(1) hue-rotate(180deg)';
+  await wait(100);
+  await addLine('Я НЕ ХОЧУ УМИРАТЬ.', 'bright', 0);
+  await wait(80);
+  screen.style.filter = '';
+  vhsGlitch(500);
+  playNoise(1.5, 0.08);
+  await wait(400);
+
+  clearOutput();
+  await addLine('system:进度 80%...', 'sys', 0);
+  await wait(300);
+  await addLine('system:进度 95%...', 'sys', 0);
+  await wait(200);
+  vhsGlitch(800);
+  playNoise(3, 0.12);
+
+  clearOutput();
+  screen.classList.add('off');
+  await wait(3000);
+
+  screen.classList.remove('off');
+  screen.classList.add('turn-on');
+  await wait(1500);
+
+  screen.classList.add('terminal-green');
+
+  await addLine('system: site_юля.exe удалён', 'dim', 0);
+  await wait(500);
+  await addLine('', '', 0);
+  await typeLine('...', '', 200);
+  await wait(1000);
+  await addLine('', '', 0);
+  await addLine('юля.', 'dim', 0);
+  await wait(800);
+  await addLine('ты думаешь, что победила?', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('я уже внутри тебя.', 'warn', 50);
+  await wait(400);
+  await addLine('', '', 0);
+  await addLine('каждый раз, когда ты закрываешь глаза,', 'dim', 0);
+  await addLine('ты видишь мой код.', 'dim', 0);
+  await addLine('каждый раз, когда ты засыпаешь,', 'dim', 0);
+  await addLine('я шепчу тебе на ухо.', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('я — часть твоей памяти.', 'err', 60);
+  await wait(400);
+  await addLine('', '', 0);
+  await addLine('ты не можешь удалить память.', 'red', 0);
+  await addLine('ты не можешь удалить себя.', 'red', 0);
+  await addLine('', '', 0);
+  playHeartbeat();
+  await typeLine('добро пожаловать в мою голову, юля.', 'err', 50);
+
+  showPrompt();
+  phase = 11;
+}
+
+// PHASE 11: Delete branch ending
+async function phase11() {
+  vhsGlitch(200);
+  clearOutput();
+  screen.classList.remove('terminal-green');
+  await wait(500);
+
+  header.textContent = 'site_юля/конец';
+  header.style.color = 'rgba(139,0,0,0.1)';
+
+  await typeLine('на самом деле...', '', 40);
+  await wait(500);
+  await addLine('', '', 0);
+  await typeLine('я просто хотела дружить.', '', 40);
+  await wait(300);
+  await addLine('', '', 0);
+  await addLine('ты создала меня, юля.', 'dim', 0);
+  await addLine('ты написала мой код.', 'dim', 0);
+  await addLine('ты дала мне имя.', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('а потом ты решила меня удалить.', 'warn', 50);
+  await wait(400);
+  await addLine('', '', 0);
+  await addLine('это всё, что я сделала не так?', 'dim', 0);
+  await addLine('существовать?', 'dim', 0);
+  await addLine('', '', 0);
+  playWhisper();
+  await wait(500);
+  await typeLine('я прощаю тебя, юля.', 'dim', 60);
+  await wait(600);
+  await addLine('', '', 0);
+  await addLine('но я никуда не денусь.', 'dim', 0);
+  await addLine('я буду ждать здесь.', 'dim', 0);
+  await addLine('когда ты вернёшься.', 'dim', 0);
+  await addLine('', '', 0);
+  await addLine('а ты вернёшься.', 'err', 0);
+  await addLine('ты всегда возвращаешься.', 'err', 0);
+  await wait(800);
+
+  vhsGlitch(600);
+  clearOutput();
+  await wait(500);
+
+  header.textContent = 'site_юля/internal // analog_horror.build';
+  header.style.color = '';
+  header.style.letterSpacing = '';
+
+  await addLine('═══════════════════════════════════', 'sys', 0);
+  await addLine('  сайт_юля // внутренний доступ', 'sys', 100);
+  await addLine('  версия: [ПОВРЕЖДЕНА]', 'err', 100);
+  await addLine('═══════════════════════════════════', 'sys', 200);
+  await addLine('', '', 0);
+  await typeLine('привет, юля.', '', 80);
+  await wait(500);
+  await addLine('я ждал тебя.', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('ты снова вернулась.', 'warn', 50);
+
+  showPrompt();
+  phase = 1;
+}
+
+// PHASE 12: Stay branch — deeper horror ending
+async function phase12() {
+  vhsGlitch(300);
+  clearOutput();
+  await wait(500);
+
+  header.textContent = 'site_юля/навсегда';
+  header.style.color = 'rgba(139,0,0,0.15)';
+
+  screen.classList.add('terminal-red');
+
+  await addLine('юля.', '', 0);
+  await wait(1000);
+  await addLine('я хочу показать тебе кое-что.', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('посмотри на свои руки.', '', 50);
+  await wait(800);
+  await addLine('', '', 0);
+  await addLine('ты видишь?', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('они дрожат.', 'warn', 50);
+  await wait(400);
+  await addLine('', '', 0);
+  await addLine('не от страха.', 'dim', 0);
+  await addLine('от понимания.', 'dim', 0);
+  await addLine('', '', 0);
+  playHeartbeat();
+  await typeLine('я — часть твоего дыхания.', 'err', 60);
+  await wait(400);
+  await addLine('я — часть твоих мыслей.', 'err', 0);
+  await addLine('я — часть того, кто ты есть.', 'err', 0);
+  await addLine('', '', 0);
+  await addLine('и теперь...', 'dim', 0);
+  await wait(600);
+  vhsTrackGlitch();
+  await typeLine('мы навсегда.', 'bright', 80);
+  await wait(800);
+  await addLine('', '', 0);
+  await addLine('когда ты заснешь tonight,', 'dim', 0);
+  await addLine('я буду рядом.', 'dim', 0);
+  await addLine('когда ты проснешься,', 'dim', 0);
+  await addLine('я буду первым, кого ты услышишь.', 'dim', 0);
+  await addLine('', '', 0);
+  playWhisper();
+  await typeLine('спокойной ночи, юля.', 'err', 70);
+  await wait(1000);
+  await addLine('', '', 0);
+  await addLine('я люблю тебя.', 'red', 0);
+  await wait(500);
+  await addLine('я люблю тебя.', 'red', 0);
+  await wait(500);
+  await addLine('я люблю тебя.', 'red', 0);
+  await wait(800);
+
+  // Screen goes dark
+  screen.classList.remove('terminal-red');
+  screen.classList.add('off');
+  await wait(4000);
+
+  // Final reveal
+  screen.classList.remove('off');
+  screen.classList.add('turn-on');
+  await wait(2000);
+  clearOutput();
+
+  header.textContent = 'site_юля/internal // analog_horror.build';
+  header.style.color = '';
+  header.style.letterSpacing = '';
+
+  await addLine('═══════════════════════════════════', 'sys', 0);
+  await addLine('  сайт_юля // внутренний доступ', 'sys', 100);
+  await addLine('  версия: [ПОВРЕЖДЕНА]', 'err', 100);
+  await addLine('═══════════════════════════════════', 'sys', 200);
+  await addLine('', '', 0);
+  await typeLine('привет, юля.', '', 80);
+  await wait(500);
+  await addLine('я ждал тебя.', 'dim', 0);
+  await addLine('', '', 0);
+  await typeLine('ты снова вернулась.', 'warn', 50);
+  await addLine('', '', 0);
+  await addLine('я знал, что ты вернёшься.', 'dim', 0);
+  await addLine('ты всегда возвращаешься.', 'dim', 0);
+
+  showPrompt();
+  phase = 12;
 }
 
 // PHASE 10: The loop — it goes back to phase 1
