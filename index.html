@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>сайт_юля_внутренний</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0a0a0a; color: #c8c8c8;
+    font-family: 'Courier New', monospace;
+    cursor: none;
+    touch-action: manipulation;
+  }
+  @media (pointer: coarse) {
+    .cursor { display: none !important; }
+    body { cursor: auto; }
+  }
+
+  /* VHS TRACKING */
+  .vhs-overlay {
+    position: fixed; inset: 0; z-index: 900;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      rgba(0,0,0,0.15) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    opacity: 0.6;
+  }
+  .vhs-tracking {
+    position: fixed; left: 0; right: 0;
+    height: 6px; z-index: 901;
+    pointer-events: none;
+    background: rgba(255,255,255,0.04);
+    animation: vhsTrack 8s linear infinite;
+  }
+  @keyframes vhsTrack {
+    0% { top: -6px; }
+    100% { top: 100vh; }
+  }
+  .vhs-noise {
+    position: fixed; inset: 0; z-index: 899;
+    pointer-events: none; opacity: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    background-size: 256px;
+    mix-blend-mode: overlay;
+  }
+  .vhs-noise.on { opacity: 1; animation: vhsNoiseShift 0.06s steps(4) infinite; }
+  @keyframes vhsNoiseShift {
+    0% { transform: translate(0); }
+    25% { transform: translate(-3px, 2px); }
+    50% { transform: translate(2px, -3px); }
+    75% { transform: translate(-2px, 1px); }
+  }
+
+  .vhs-rgb {
+    position: fixed; inset: 0; z-index: 898;
+    pointer-events: none; opacity: 0;
+    background: linear-gradient(90deg,
+      rgba(255,0,0,0.03) 0%,
+      rgba(0,255,0,0.03) 33%,
+      rgba(0,0,255,0.03) 66%,
+      rgba(255,0,0,0.03) 100%
+    );
+    background-size: 4px 100%;
+    animation: rgbShift 0.5s steps(3) infinite;
+  }
+  .vhs-rgb.on { opacity: 1; }
+  @keyframes rgbShift {
+    0% { background-position: 0 0; }
+    100% { background-position: 4px 0; }
+  }
+
+  /* SCREEN FLICKER */
+  .flicker {
+    position: fixed; inset: 0; z-index: 902;
+    pointer-events: none; background: transparent;
+  }
+  .flicker.on {
+    animation: screenFlicker 0.08s steps(2) infinite;
+  }
+  @keyframes screenFlicker {
+    0% { background: transparent; }
+    50% { background: rgba(255,255,255,0.015); }
+  }
+
+  /* CURSOR */
+  .cursor {
+    position: fixed; width: 8px; height: 14px;
+    background: rgba(200,200,200,0.7);
+    z-index: 9999; pointer-events: none;
+    animation: cursorBlink 1s step-end infinite;
+  }
+  @keyframes cursorBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* SCREEN */
+  .screen {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    padding: 2rem; z-index: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .screen::-webkit-scrollbar { width: 0; }
+
+  @media (max-width: 600px) {
+    .screen { padding: 1rem; }
+    .header { font-size: 0.5rem; letter-spacing: 2px; margin-bottom: 1rem; }
+    .output { font-size: 0.82rem; line-height: 1.7; }
+    .prompt { font-size: 0.75rem; padding: 0.8rem 0; }
+    .jump-text { font-size: 1rem; letter-spacing: 4px; }
+  }
+
+  @media (max-width: 380px) {
+    .screen { padding: 0.7rem; }
+    .output { font-size: 0.78rem; line-height: 1.6; }
+  }
+
+  /* MOBILE: reduce VHS intensity for performance */
+  @media (max-width: 600px) {
+    .vhs-overlay { opacity: 0.3; }
+    .vhs-tracking { animation-duration: 12s; }
+  }
+
+  /* HEADPHONE HINT (mobile) */
+  .headphone-hint {
+    position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+    font-size: 0.55rem; color: rgba(200,200,200,0.08);
+    letter-spacing: 3px; z-index: 903;
+    pointer-events: none;
+    animation: hintFade 6s ease-in-out forwards;
+  }
+  @keyframes hintFade {
+    0%, 70% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @media (min-width: 601px) {
+    .headphone-hint { display: none; }
+  }
+
+  .header {
+    font-size: 0.65rem;
+    color: rgba(200,200,200,0.2);
+    letter-spacing: 4px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(200,200,200,0.05);
+    padding-bottom: 0.5rem;
+  }
+
+  .output {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .output .line {
+    margin-bottom: 0.3rem;
+    opacity: 0;
+    animation: lineAppear 0.1s forwards;
+  }
+  @keyframes lineAppear {
+    to { opacity: 1; }
+  }
+  .output .line.dim { color: rgba(200,200,200,0.25); }
+  .output .line.sys { color: rgba(150,150,150,0.4); }
+  .output .line.warn { color: #8b6914; }
+  .output .line.err { color: #8b2020; }
+  .output .line.red { color: #8b0000; }
+  .output .line.bright { color: #e0e0e0; }
+  .output .line.green { color: #2d5a27; }
+  .output .line.invert {
+    background: rgba(200,200,200,0.1);
+    color: transparent;
+    animation: invertLine 0.1s forwards;
+  }
+  @keyframes invertLine {
+    to { color: rgba(200,200,200,0.8); }
+  }
+
+  .prompt {
+    margin-top: 1rem;
+    color: rgba(200,200,200,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    animation: promptBlink 2s ease-in-out infinite;
+  }
+  .prompt:hover { color: rgba(200,200,200,0.6); }
+  .prompt.hidden { opacity: 0; pointer-events: none; }
+  @keyframes promptBlink {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+  }
+
+  /* PHASE-SPECIFIC */
+  .screen.terminal-green { color: #33ff33; }
+  .screen.terminal-green .header { color: rgba(51,255,51,0.15); }
+  .screen.terminal-green .line { color: rgba(51,255,51,0.6); }
+  .screen.terminal-green .line.dim { color: rgba(51,255,51,0.15); }
+  .screen.terminal-green .line.warn { color: #ffaa00; }
+  .screen.terminal-green .line.err { color: #ff3333; }
+  .screen.terminal-green .prompt { color: rgba(51,255,51,0.3); }
+
+  .screen.terminal-red { color: #8b0000; }
+  .screen.terminal-red .header { color: rgba(139,0,0,0.2); }
+  .screen.terminal-red .line { color: rgba(139,0,0,0.5); }
+  .screen.terminal-red .line.err { color: #cc0000; }
+  .screen.terminal-red .line.bright { color: #cc0000; }
+  .screen.terminal-red .prompt { color: rgba(139,0,0,0.3); }
+
+  .screen.off {
+    background: #000;
+    animation: turnOff 0.3s forwards;
+  }
+  @keyframes turnOff {
+    0% { filter: brightness(1); }
+    50% { filter: brightness(3) saturate(0); }
+    100% { filter: brightness(0); }
+  }
+
+  .screen.turn-on {
+    animation: turnOn 1.5s forwards;
+  }
+  @keyframes turnOn {
+    0% { filter: brightness(0); }
+    30% { filter: brightness(0.3) saturate(0); }
+    100% { filter: brightness(1) saturate(1); }
+  }
+
+  /* JUMP SCARE (minimal) */
+  .jump-text {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 950; background: #000;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.05s;
+    font-size: 1.5rem; color: rgba(200,200,200,0.8);
+    letter-spacing: 8px;
+  }
+  .jump-text.on {
+    opacity: 1;
+    animation: jumpFlicker 0.1s steps(2) 3;
+  }
+  @keyframes jumpFlicker {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* BREATHING TEXT */
+  .breathing {
+    animation: breathe 4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.8; }
+  }
+
+  /* CHOICE BUTTONS */
+  .choice-btn {
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .choice-btn:active {
+    background: rgba(200,200,200,0.15) !important;
+    border-color: rgba(200,200,200,0.5) !important;
+    color: rgba(200,200,200,0.9) !important;
+  }
+
+  @media (max-width: 600px) {
+    .choice-btn {
+      padding: 16px 14px !important;
+      font-size: 0.8rem !important;
+      min-width: 100px !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="vhs-overlay"></div>
+<div class="vhs-tracking"></div>
+<div class="vhs-noise" id="vhsNoise"></div>
+<div class="vhs-rgb" id="vhsRgb"></div>
+<div class="flicker" id="flicker"></div>
+<div class="cursor" id="cursor"></div>
+<div class="jump-text" id="jumpText"></div>
+<div class="headphone-hint">наушники рекомендуются</div>
+
+<div class="screen" id="screen">
+  <div class="header" id="header">site_юля/internal // analog_horror.build</div>
+  <div class="output" id="output"></div>
+  <div class="prompt hidden" id="prompt">▶ нажми / коснись чтобы продолжить</div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
